@@ -20,7 +20,7 @@ from factorset.core.transforms import (
 
 
 def test_version_and_public_exports():
-    assert factorset.__version__ == "0.1.0"
+    assert factorset.__version__ == "0.2.0"
     assert hasattr(factorset, "MacroFactorEngine")
     assert hasattr(factorset, "YahooProvider")
     assert hasattr(factorset, "FREDProvider")
@@ -83,13 +83,14 @@ def test_cli_list_and_help():
 
     res_ver = runner.invoke(cli.main, ["--version"])
     assert res_ver.exit_code == 0
-    assert "0.1.0" in res_ver.output
+    assert "0.2.0" in res_ver.output
 
     res_list = runner.invoke(cli.main, ["list"])
     assert res_list.exit_code == 0
     assert "fed_net_liquidity" in res_list.output
-    assert "headline_cpi" in res_list.output
-    assert "vix_term_structure" in res_list.output
+    assert "core_pce" in res_list.output
+    assert "policy_rate_stance" in res_list.output
+    assert "hy_ig_credit_ratio" in res_list.output
 
     res_cat = runner.invoke(cli.main, ["list", "--category", "inflation"])
     assert res_cat.exit_code == 0

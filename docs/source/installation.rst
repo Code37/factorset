@@ -5,7 +5,7 @@ Installation
 Requirements
 ------------
 
-- Python ``3.10`` or newer.
+- Python ``3.11`` through ``3.14`` (tested up to latest Python 3.14).
 - Core dependencies (installed automatically): ``pandas``, ``numpy``, ``requests``, ``yfinance``, ``click``.
 
 Install from PyPI

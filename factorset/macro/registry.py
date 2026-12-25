@@ -12,23 +12,36 @@ from factorset.macro.analytics import classify_macro_regime, compute_pillar_scor
 from factorset.macro.growth import (
     CopperGoldRatioFactor,
     CyclicalDefensiveRatioFactor,
+    IndustrialProductionFactor,
+    InitialClaimsMomentumFactor,
     PayrollsMomentumFactor,
     SahmRuleFactor,
+    SmallLargeCapRatioFactor,
     YieldCurveSlopeFactor,
 )
 from factorset.macro.inflation import (
     BreakevenInflationFactor,
     CoreCPIFactor,
+    CorePCEFactor,
     HeadlineCPIFactor,
+    OilMomentumFactor,
+    PPIFinalDemandFactor,
     WageInflationFactor,
 )
 from factorset.macro.liquidity import (
     CreditSpreadFactor,
     DollarMomentumFactor,
     FedNetLiquidityFactor,
+    FinancialConditionsFactor,
+    M2GrowthFactor,
+    PolicyRateStanceFactor,
     RealRateFactor,
 )
-from factorset.macro.risk import StockBondCorrelationFactor, VIXTermStructureFactor
+from factorset.macro.risk import (
+    CreditEquityRatioFactor,
+    StockBondCorrelationFactor,
+    VIXTermStructureFactor,
+)
 from factorset.providers.bls import BLSProvider
 from factorset.providers.fred import FREDProvider
 from factorset.providers.yahoo import YahooProvider
@@ -39,16 +52,26 @@ FACTOR_CLASSES: dict[str, type[BaseMacroFactor]] = {
     "yield_curve_slope": YieldCurveSlopeFactor,
     "cyclical_defensive_ratio": CyclicalDefensiveRatioFactor,
     "copper_gold_ratio": CopperGoldRatioFactor,
+    "industrial_production": IndustrialProductionFactor,
+    "initial_claims_momentum": InitialClaimsMomentumFactor,
+    "small_large_cap_ratio": SmallLargeCapRatioFactor,
     "headline_cpi": HeadlineCPIFactor,
     "core_cpi": CoreCPIFactor,
+    "core_pce": CorePCEFactor,
+    "ppi_final_demand": PPIFinalDemandFactor,
     "wage_inflation": WageInflationFactor,
     "breakeven_inflation": BreakevenInflationFactor,
+    "oil_momentum": OilMomentumFactor,
     "fed_net_liquidity": FedNetLiquidityFactor,
     "real_rate_10y": RealRateFactor,
     "hy_credit_spread": CreditSpreadFactor,
     "dollar_momentum": DollarMomentumFactor,
+    "financial_conditions": FinancialConditionsFactor,
+    "policy_rate_stance": PolicyRateStanceFactor,
+    "m2_growth": M2GrowthFactor,
     "vix_term_structure": VIXTermStructureFactor,
     "stock_bond_correlation": StockBondCorrelationFactor,
+    "hy_ig_credit_ratio": CreditEquityRatioFactor,
 }
 
 

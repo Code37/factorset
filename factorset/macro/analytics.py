@@ -17,22 +17,32 @@ DEFAULT_PILLAR_WEIGHTS: dict[str, dict[str, float]] = {
         "yield_curve_slope": 1.0,
         "cyclical_defensive_ratio": 1.0,
         "copper_gold_ratio": 1.0,
+        "industrial_production": 1.0,
+        "initial_claims_momentum": -1.0,
+        "small_large_cap_ratio": 1.0,
     },
     "inflation": {
         "headline_cpi": 1.0,
         "core_cpi": 1.0,
+        "core_pce": 1.0,
+        "ppi_final_demand": 1.0,
         "wage_inflation": 1.0,
         "breakeven_inflation": 1.0,
+        "oil_momentum": 1.0,
     },
     "liquidity": {
         "fed_net_liquidity": 1.0,
         "real_rate_10y": -1.0,
         "hy_credit_spread": -1.0,
         "dollar_momentum": -1.0,
+        "financial_conditions": -1.0,
+        "policy_rate_stance": 1.0,
+        "m2_growth": 1.0,
     },
     "risk_appetite": {
         "vix_term_structure": -1.0,
         "hy_credit_spread": -1.0,
+        "hy_ig_credit_ratio": 1.0,
     },
 }
 

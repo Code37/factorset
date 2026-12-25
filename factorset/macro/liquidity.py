@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 
 from factorset.core.base import BaseMacroFactor, FactorMetadata
-from factorset.core.transforms import align_to_business_days
+from factorset.core.transforms import align_to_business_days, yoy_pct
 from factorset.providers.fred import FREDProvider
 from factorset.providers.yahoo import YahooProvider
 
@@ -162,3 +162,95 @@ class DollarMomentumFactor(BaseMacroFactor):
         mom = dxy.pct_change(periods=self.lookback_days) * 100.0
         mom.name = self.name
         return mom.dropna()
+
+
+class FinancialConditionsFactor(BaseMacroFactor):
+    """Chicago Fed National Financial Conditions Index from FRED (``NFCI``).
+
+    Positive values indicate tighter-than-average financial conditions; negative
+    values indicate looser-than-average conditions.
+    """
+
+    metadata = FactorMetadata(
+        name="financial_conditions",
+        category="liquidity",
+        frequency="weekly",
+        description="Chicago Fed National Financial Conditions Index (FRED NFCI).",
+        sources=("FRED:NFCI",),
+        release_lag_days=3,
+        warmup_days=60,
+        unit="index",
+    )
+
+    def __init__(self, fred: FREDProvider | None = None) -> None:
+        self.fred = fred or FREDProvider()
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        nfci = self.fred.get_series("NFCI", start=start, end=end)
+        nfci.name = self.name
+        return nfci.dropna()
+
+
+class PolicyRateStanceFactor(BaseMacroFactor):
+    """Market-implied Fed policy stance via 2Y Treasury minus Effective Fed Funds (``DGS2 - EFFR``).
+
+    Strongly negative values reflect restrictive monetary policy with markets
+    pricing future rate cuts; positive values reflect accommodative policy or
+    expected rate hikes.
+    """
+
+    metadata = FactorMetadata(
+        name="policy_rate_stance",
+        category="liquidity",
+        frequency="daily",
+        description="2-Year Treasury yield minus Effective Federal Funds Rate (FRED DGS2 - EFFR).",
+        sources=("FRED:DGS2", "FRED:EFFR"),
+        release_lag_days=0,
+        warmup_days=30,
+        unit="%",
+    )
+
+    def __init__(self, fred: FREDProvider | None = None) -> None:
+        self.fred = fred or FREDProvider()
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        df = self.fred.get_many(["DGS2", "EFFR"], start=start, end=end, ffill=True).dropna()
+        spread = df["DGS2"] - df["EFFR"]
+        spread.name = self.name
+        return spread.dropna()
+
+
+class M2GrowthFactor(BaseMacroFactor):
+    """U.S. M2 Money Stock YoY growth from FRED (``M2SL``)."""
+
+    metadata = FactorMetadata(
+        name="m2_growth",
+        category="liquidity",
+        frequency="monthly",
+        description="U.S. M2 Money Stock YoY % growth from FRED (M2SL).",
+        sources=("FRED:M2SL",),
+        release_lag_days=25,
+        warmup_days=460,
+        unit="%",
+    )
+
+    def __init__(self, fred: FREDProvider | None = None) -> None:
+        self.fred = fred or FREDProvider()
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        m2 = self.fred.get_series("M2SL", start=start, end=end)
+        out = yoy_pct(m2, periods=12)
+        out.name = self.name
+        return out.dropna()

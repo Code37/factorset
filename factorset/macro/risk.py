@@ -87,3 +87,46 @@ class StockBondCorrelationFactor(BaseMacroFactor):
         )
         corr.name = self.name
         return corr.dropna()
+
+
+class CreditEquityRatioFactor(BaseMacroFactor):
+    """High-Yield vs. Investment-Grade corporate credit ratio momentum (``HYG / LQD``)."""
+
+    metadata = FactorMetadata(
+        name="hy_ig_credit_ratio",
+        category="risk",
+        frequency="daily",
+        description="Rolling return of HYG/LQD ratio from Yahoo Finance (high-yield vs. IG credit appetite).",
+        sources=("Yahoo:HYG", "Yahoo:LQD"),
+        release_lag_days=0,
+        warmup_days=140,
+        unit="%",
+    )
+
+    def __init__(
+        self,
+        yahoo: YahooProvider | None = None,
+        *,
+        lookback_days: int = 63,
+        hy_ticker: str = "HYG",
+        ig_ticker: str = "LQD",
+    ) -> None:
+        self.yahoo = yahoo or YahooProvider()
+        self.lookback_days = lookback_days
+        self.hy_ticker = hy_ticker
+        self.ig_ticker = ig_ticker
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        prices = self.yahoo.get_prices(
+            [self.hy_ticker, self.ig_ticker],
+            start=start,
+            end=end,
+        ).dropna()
+        ratio = prices[self.hy_ticker] / prices[self.ig_ticker]
+        mom = ratio.pct_change(periods=self.lookback_days) * 100.0
+        mom.name = self.name
+        return mom.dropna()

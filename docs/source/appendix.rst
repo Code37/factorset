@@ -39,6 +39,21 @@ Built-in Macro Factors
      - daily
      - 0d
      - Yahoo ``HG=F / GC=F`` 63-day return momentum
+   * - ``industrial_production``
+     - growth
+     - monthly
+     - 16d
+     - FRED ``INDPRO`` Industrial Production YoY / 3M annualized
+   * - ``initial_claims_momentum``
+     - growth
+     - weekly
+     - 5d
+     - FRED ``ICSA`` 4-week avg Initial Jobless Claims YoY %
+   * - ``small_large_cap_ratio``
+     - growth
+     - daily
+     - 0d
+     - Yahoo ``IWM / SPY`` 63-day return momentum
    * - ``headline_cpi``
      - inflation
      - monthly
@@ -49,6 +64,16 @@ Built-in Macro Factors
      - monthly
      - 14d
      - BLS ``CUSR0000SA0L1E`` Core CPI-U YoY / 3M annualized
+   * - ``core_pce``
+     - inflation
+     - monthly
+     - 28d
+     - FRED ``PCEPILFE`` Core PCE (Fed preferred inflation) YoY / 3M annualized
+   * - ``ppi_final_demand``
+     - inflation
+     - monthly
+     - 14d
+     - BLS ``WPSFD4`` Producer Price Index Final Demand YoY / 3M annualized
    * - ``wage_inflation``
      - inflation
      - monthly
@@ -59,6 +84,11 @@ Built-in Macro Factors
      - daily
      - 0d
      - FRED ``T10YIE`` 10-Year Breakeven Inflation Rate
+   * - ``oil_momentum``
+     - inflation
+     - daily
+     - 0d
+     - Yahoo ``CL=F`` WTI Crude Oil 63-day return momentum
    * - ``fed_net_liquidity``
      - liquidity
      - daily
@@ -79,6 +109,21 @@ Built-in Macro Factors
      - daily
      - 0d
      - Yahoo ``DX-Y.NYB`` 63-day return momentum
+   * - ``financial_conditions``
+     - liquidity
+     - weekly
+     - 3d
+     - FRED ``NFCI`` Chicago Fed National Financial Conditions Index
+   * - ``policy_rate_stance``
+     - liquidity
+     - daily
+     - 0d
+     - FRED ``DGS2 - EFFR`` 2Y Treasury minus Effective Fed Funds Rate
+   * - ``m2_growth``
+     - liquidity
+     - monthly
+     - 25d
+     - FRED ``M2SL`` M2 Money Stock YoY % growth
    * - ``vix_term_structure``
      - risk
      - daily
@@ -89,6 +134,11 @@ Built-in Macro Factors
      - daily
      - 0d
      - Yahoo ``SPY`` vs. ``TLT`` 63-day rolling return correlation
+   * - ``hy_ig_credit_ratio``
+     - risk
+     - daily
+     - 0d
+     - Yahoo ``HYG / LQD`` 63-day return momentum
 
 API Reference
 -------------

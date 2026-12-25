@@ -8,6 +8,7 @@ from factorset.core.base import BaseMacroFactor, FactorMetadata
 from factorset.core.transforms import annualized_change, yoy_pct
 from factorset.providers.bls import BLSProvider
 from factorset.providers.fred import FREDProvider
+from factorset.providers.yahoo import YahooProvider
 
 
 class HeadlineCPIFactor(BaseMacroFactor):
@@ -147,3 +148,117 @@ class BreakevenInflationFactor(BaseMacroFactor):
         be = self.fred.get_series(self.series_id, start=start, end=end)
         be.name = self.name
         return be.dropna()
+
+
+class CorePCEFactor(BaseMacroFactor):
+    """Federal Reserve preferred Core PCE inflation from FRED (``PCEPILFE``)."""
+
+    metadata = FactorMetadata(
+        name="core_pce",
+        category="inflation",
+        frequency="monthly",
+        description="U.S. Core PCE (ex-Food & Energy) inflation rate from FRED (PCEPILFE).",
+        sources=("FRED:PCEPILFE",),
+        release_lag_days=28,
+        warmup_days=460,
+        unit="%",
+    )
+
+    def __init__(
+        self,
+        fred: FREDProvider | None = None,
+        *,
+        mode: str = "yoy",
+    ) -> None:
+        self.fred = fred or FREDProvider()
+        if mode not in {"yoy", "annualized_3m"}:
+            raise ValueError("mode must be 'yoy' or 'annualized_3m'")
+        self.mode = mode
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        pce = self.fred.get_series("PCEPILFE", start=start, end=end)
+        if self.mode == "yoy":
+            out = yoy_pct(pce, periods=12)
+        else:
+            out = annualized_change(pce, periods=3, periods_per_year=12)
+        out.name = self.name
+        return out.dropna()
+
+
+class PPIFinalDemandFactor(BaseMacroFactor):
+    """U.S. Producer Price Index Final Demand inflation from BLS (``WPSFD4``)."""
+
+    metadata = FactorMetadata(
+        name="ppi_final_demand",
+        category="inflation",
+        frequency="monthly",
+        description="U.S. Producer Price Index (PPI) Final Demand inflation from BLS (WPSFD4).",
+        sources=("BLS:WPSFD4",),
+        release_lag_days=14,
+        warmup_days=450,
+        unit="%",
+    )
+
+    def __init__(
+        self,
+        bls: BLSProvider | None = None,
+        *,
+        mode: str = "yoy",
+    ) -> None:
+        self.bls = bls or BLSProvider()
+        if mode not in {"yoy", "annualized_3m"}:
+            raise ValueError("mode must be 'yoy' or 'annualized_3m'")
+        self.mode = mode
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        ppi = self.bls.get_series("WPSFD4", start=start, end=end)
+        if self.mode == "yoy":
+            out = yoy_pct(ppi, periods=12)
+        else:
+            out = annualized_change(ppi, periods=3, periods_per_year=12)
+        out.name = self.name
+        return out.dropna()
+
+
+class OilMomentumFactor(BaseMacroFactor):
+    """WTI Crude Oil price momentum from Yahoo Finance (``CL=F``)."""
+
+    metadata = FactorMetadata(
+        name="oil_momentum",
+        category="inflation",
+        frequency="daily",
+        description="Rolling return of WTI Crude Oil futures (CL=F) from Yahoo Finance.",
+        sources=("Yahoo:CL=F",),
+        release_lag_days=0,
+        warmup_days=140,
+        unit="%",
+    )
+
+    def __init__(
+        self,
+        yahoo: YahooProvider | None = None,
+        *,
+        ticker: str = "CL=F",
+        lookback_days: int = 63,
+    ) -> None:
+        self.yahoo = yahoo or YahooProvider()
+        self.ticker = ticker
+        self.lookback_days = lookback_days
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        oil = self.yahoo.get_series(self.ticker, start=start, end=end)
+        mom = oil.pct_change(periods=self.lookback_days) * 100.0
+        mom.name = self.name
+        return mom.dropna()

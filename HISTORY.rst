@@ -2,6 +2,19 @@
 History
 =======
 
+0.2.0 (2026-12-25)
+------------------
+
+* Upgraded Python runtime and CI/Docs support to latest **Python 3.14** (supporting Python 3.11–3.14).
+* Expanded built-in macro factor library from 15 to **25 factors** across all four pillars:
+
+  * **Growth:** ``industrial_production`` (FRED ``INDPRO``), ``initial_claims_momentum`` (FRED ``ICSA``), ``small_large_cap_ratio`` (Yahoo ``IWM/SPY``).
+  * **Inflation:** ``core_pce`` (FRED ``PCEPILFE``), ``ppi_final_demand`` (BLS ``WPSFD4``), ``oil_momentum`` (Yahoo ``CL=F``).
+  * **Liquidity & Policy:** ``financial_conditions`` (FRED ``NFCI``), ``policy_rate_stance`` (FRED ``DGS2 - EFFR``), ``m2_growth`` (FRED ``M2SL``).
+  * **Risk & Cross-Asset:** ``hy_ig_credit_ratio`` (Yahoo ``HYG/LQD``).
+
+* Updated default macro pillar weights and expanded test suite for all 25 built-in factors.
+
 0.1.0 (2026-12-25)
 ------------------
 

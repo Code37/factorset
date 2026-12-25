@@ -20,12 +20,12 @@ Highlights
 
 - **Zero API Key Required Out of the Box:** Yahoo Finance (``yfinance``), FRED public CSV endpoint, and BLS Public Data API v1 all work immediately without registration. Optionally set ``FRED_API_KEY`` or ``BLS_API_KEY`` for higher quotas and API v2 access.
 - **Point-in-Time Release Lag Alignment:** Monthly and weekly macro prints (CPI, Nonfarm Payrolls, Unemployment, Fed Balance Sheet) are shifted forward by realistic publication lags before aligning to business days to avoid look-ahead bias.
-- **15 Built-in Macro Factors Across 4 Pillars:**
+- **25 Built-in Macro Factors Across 4 Pillars:**
 
-  - **Growth:** Nonfarm Payrolls Momentum (BLS), Sahm Rule Recession Indicator (BLS), Treasury Yield Curve Slope 10Y-2Y (FRED), Cyclical/Defensive Equity Ratio ``XLY/XLP`` (Yahoo), Copper/Gold Ratio ``HG=F/GC=F`` (Yahoo)
-  - **Inflation:** Headline CPI (BLS), Core CPI (BLS), Wage Inflation / Average Hourly Earnings (BLS), 10Y Breakeven Inflation (FRED)
-  - **Liquidity & Monetary Policy:** Fed Net Liquidity ``WALCL - TGA - ON RRP`` with automatic unit normalization (FRED), 10Y TIPS Real Rate (FRED), High Yield Credit Spread OAS (FRED), US Dollar Index Momentum (Yahoo)
-  - **Risk & Cross-Asset:** VIX Term Structure ``^VIX / ^VIX3M`` (Yahoo), Rolling Stock-Bond Correlation ``SPY`` vs. ``TLT`` (Yahoo)
+  - **Growth (8):** Nonfarm Payrolls Momentum (BLS), Sahm Rule Recession Indicator (BLS), Industrial Production (FRED), Initial Jobless Claims Momentum (FRED), Treasury Yield Curve Slope 10Y-2Y (FRED), Cyclical/Defensive Equity Ratio ``XLY/XLP`` (Yahoo), Copper/Gold Ratio ``HG=F/GC=F`` (Yahoo), Small/Large-Cap Breadth ``IWM/SPY`` (Yahoo)
+  - **Inflation (7):** Headline CPI (BLS), Core CPI (BLS), Core PCE (FRED), PPI Final Demand (BLS), Wage Inflation / Average Hourly Earnings (BLS), 10Y Breakeven Inflation (FRED), WTI Crude Oil Momentum ``CL=F`` (Yahoo)
+  - **Liquidity & Monetary Policy (7):** Fed Net Liquidity ``WALCL - TGA - ON RRP`` with automatic unit normalization (FRED), 10Y TIPS Real Rate (FRED), High Yield Credit Spread OAS (FRED), Chicago Fed Financial Conditions ``NFCI`` (FRED), Fed Policy Rate Stance ``DGS2 - EFFR`` (FRED), M2 Money Supply Growth (FRED), US Dollar Index Momentum (Yahoo)
+  - **Risk & Cross-Asset (3):** VIX Term Structure ``^VIX / ^VIX3M`` (Yahoo), Rolling Stock-Bond Correlation ``SPY`` vs. ``TLT`` (Yahoo), High-Yield vs. Investment-Grade Credit Ratio ``HYG/LQD`` (Yahoo)
 
 - **Regime & Macro Beta Analytics:** Aggregate standardized factors into composite ``growth``, ``inflation``, ``liquidity``, and ``risk_appetite`` pillars, classify 4-quadrant regimes (``Goldilocks``, ``Reflation``, ``Stagflation``, ``Deflation``), and compute rolling macro betas for any Yahoo Finance ticker.
 

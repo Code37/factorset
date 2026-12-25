@@ -38,10 +38,12 @@ FRED_SERIES: dict[str, str] = {
     "M2SL": "M2 Money Stock (Monthly, Billions USD)",
     "NFCI": "Chicago Fed National Financial Conditions Index (Weekly)",
     "INDPRO": "Industrial Production Total Index (Monthly)",
+    "ICSA": "Initial Jobless Claims (Weekly, Seasonally Adjusted)",
     "UNRATE": "Unemployment Rate (Monthly, %)",
     "PAYEMS": "All Employees, Total Nonfarm (Monthly, Thousands)",
     "CPIAUCSL": "Consumer Price Index for All Urban Consumers (Monthly)",
     "CPILFESL": "Core CPI Less Food and Energy (Monthly)",
+    "PCEPILFE": "Personal Consumption Expenditures Excluding Food and Energy / Core PCE (Monthly)",
 }
 
 

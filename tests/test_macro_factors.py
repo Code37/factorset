@@ -8,8 +8,11 @@ import pytest
 
 from factorset.macro import (
     FACTOR_CLASSES,
+    CorePCEFactor,
     FedNetLiquidityFactor,
+    InitialClaimsMomentumFactor,
     MacroFactorEngine,
+    PolicyRateStanceFactor,
     SahmRuleFactor,
     classify_macro_regime,
     compute_macro_betas,
@@ -32,7 +35,11 @@ class FakeYahooProvider:
             "^VIX": np.clip(18.0 + rng.normal(0.0, 3.0, n), 10.0, 50.0),
             "^VIX3M": np.clip(20.0 + rng.normal(0.0, 2.0, n), 12.0, 45.0),
             "SPY": 300.0 * np.exp(np.cumsum(rng.normal(0.0004, 0.01, n))),
+            "IWM": 160.0 * np.exp(np.cumsum(rng.normal(0.0003, 0.012, n))),
             "TLT": 120.0 * np.exp(np.cumsum(rng.normal(-0.0001, 0.009, n))),
+            "CL=F": 70.0 * np.exp(np.cumsum(rng.normal(0.0002, 0.018, n))),
+            "HYG": 80.0 * np.exp(np.cumsum(rng.normal(0.0002, 0.005, n))),
+            "LQD": 115.0 * np.exp(np.cumsum(rng.normal(0.0001, 0.004, n))),
         }
 
     def get_prices(self, tickers, start, end=None, **kwargs) -> pd.DataFrame:
@@ -54,8 +61,10 @@ class FakeFREDProvider:
     def __init__(self) -> None:
         self.daily_idx = pd.bdate_range("2018-01-01", "2024-12-31")
         self.weekly_idx = pd.date_range("2018-01-03", "2024-12-25", freq="W-WED")
+        self.monthly_idx = pd.date_range("2018-01-31", "2024-12-31", freq="ME")
         n_d = len(self.daily_idx)
         n_w = len(self.weekly_idx)
+        n_m = len(self.monthly_idx)
         self.series_map = {
             "T10Y2Y": pd.Series(np.sin(np.linspace(0, 8, n_d)), index=self.daily_idx),
             "T10YIE": pd.Series(2.2 + 0.4 * np.cos(np.linspace(0, 6, n_d)), index=self.daily_idx),
@@ -63,12 +72,19 @@ class FakeFREDProvider:
             "BAMLH0A0HYM2": pd.Series(
                 4.0 + 1.2 * np.cos(np.linspace(0, 7, n_d)), index=self.daily_idx
             ),
+            "DGS2": pd.Series(3.5 + 0.5 * np.sin(np.linspace(0, 6, n_d)), index=self.daily_idx),
+            "EFFR": pd.Series(4.0 + 0.2 * np.cos(np.linspace(0, 4, n_d)), index=self.daily_idx),
             # Millions USD: 7,500,000M = 7,500B
             "WALCL": pd.Series(np.linspace(7_000_000.0, 8_000_000.0, n_w), index=self.weekly_idx),
             # Millions USD: 500,000M = 500B
             "WTREGEN": pd.Series(np.linspace(400_000.0, 600_000.0, n_w), index=self.weekly_idx),
             # Billions USD: 1,000B -> 500B
             "RRPONTSYD": pd.Series(np.linspace(1_000.0, 500.0, n_d), index=self.daily_idx),
+            "NFCI": pd.Series(-0.3 + 0.4 * np.sin(np.linspace(0, 5, n_w)), index=self.weekly_idx),
+            "ICSA": pd.Series(np.linspace(210_000.0, 260_000.0, n_w), index=self.weekly_idx),
+            "INDPRO": pd.Series(100.0 * (1.0015 ** np.arange(n_m)), index=self.monthly_idx),
+            "PCEPILFE": pd.Series(110.0 * (1.002 ** np.arange(n_m)), index=self.monthly_idx),
+            "M2SL": pd.Series(15_000.0 * (1.004 ** np.arange(n_m)), index=self.monthly_idx),
         }
 
     def get_series(self, series_id, start=None, end=None) -> pd.Series:
@@ -97,6 +113,7 @@ class FakeBLSProvider:
             ),
             "CUSR0000SA0": pd.Series(250.0 * (1.0025 ** np.arange(n)), index=self.monthly_idx),
             "CUSR0000SA0L1E": pd.Series(255.0 * (1.0022 ** np.arange(n)), index=self.monthly_idx),
+            "WPSFD4": pd.Series(120.0 * (1.002 ** np.arange(n)), index=self.monthly_idx),
             "CES0500000003": pd.Series(27.0 * (1.003 ** np.arange(n)), index=self.monthly_idx),
         }
 
@@ -127,8 +144,20 @@ def test_sahm_rule_triggers_on_rising_unemployment():
     assert sahm.iloc[-1] > 0.5
 
 
-def test_engine_builds_all_15_factors_and_regime_report():
-    assert len(list_factors()) == 15
+def test_new_v02_macro_factors():
+    fred = FakeFREDProvider()
+    pce = CorePCEFactor(fred=fred, mode="yoy").compute("2018-01-01", "2024-12-31")
+    assert np.isclose(pce.iloc[-1], (1.002**12 - 1.0) * 100.0, rtol=1e-5)
+
+    claims = InitialClaimsMomentumFactor(fred=fred).compute("2018-01-01", "2024-12-31")
+    assert claims.iloc[-1] > 0.0
+
+    stance = PolicyRateStanceFactor(fred=fred).compute("2020-01-01", "2024-12-31")
+    assert not stance.empty
+
+
+def test_engine_builds_all_25_factors_and_regime_report():
+    assert len(list_factors()) == 25
     engine = MacroFactorEngine(
         yahoo=FakeYahooProvider(),
         fred=FakeFREDProvider(),

@@ -206,3 +206,123 @@ class CopperGoldRatioFactor(BaseMacroFactor):
         mom = ratio.pct_change(periods=self.lookback_days) * 100.0
         mom.name = self.name
         return mom.dropna()
+
+
+class IndustrialProductionFactor(BaseMacroFactor):
+    """U.S. Industrial Production growth from FRED (``INDPRO``)."""
+
+    metadata = FactorMetadata(
+        name="industrial_production",
+        category="growth",
+        frequency="monthly",
+        description="U.S. Industrial Production Index YoY or 3M annualized growth (FRED INDPRO).",
+        sources=("FRED:INDPRO",),
+        release_lag_days=16,
+        warmup_days=450,
+        unit="%",
+    )
+
+    def __init__(
+        self,
+        fred: FREDProvider | None = None,
+        *,
+        mode: str = "yoy",
+    ) -> None:
+        self.fred = fred or FREDProvider()
+        if mode not in {"yoy", "annualized_3m"}:
+            raise ValueError("mode must be 'yoy' or 'annualized_3m'")
+        self.mode = mode
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        indpro = self.fred.get_series("INDPRO", start=start, end=end)
+        if self.mode == "yoy":
+            out = yoy_pct(indpro, periods=12)
+        else:
+            out = annualized_change(indpro, periods=3, periods_per_year=12)
+        out.name = self.name
+        return out.dropna()
+
+
+class InitialClaimsMomentumFactor(BaseMacroFactor):
+    """U.S. Initial Jobless Claims 4-week moving average YoY change from FRED (``ICSA``).
+
+    Higher values indicate rising layoffs and softening labor-market growth.
+    """
+
+    metadata = FactorMetadata(
+        name="initial_claims_momentum",
+        category="growth",
+        frequency="weekly",
+        description="4-week moving average YoY % change in U.S. Initial Jobless Claims (FRED ICSA).",
+        sources=("FRED:ICSA",),
+        release_lag_days=5,
+        warmup_days=430,
+        unit="%",
+    )
+
+    def __init__(
+        self,
+        fred: FREDProvider | None = None,
+        *,
+        smoothing_weeks: int = 4,
+    ) -> None:
+        self.fred = fred or FREDProvider()
+        self.smoothing_weeks = smoothing_weeks
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        claims = self.fred.get_series("ICSA", start=start, end=end)
+        smoothed = claims.rolling(window=self.smoothing_weeks, min_periods=self.smoothing_weeks).mean()
+        out = yoy_pct(smoothed, periods=52)
+        out.name = self.name
+        return out.dropna()
+
+
+class SmallLargeCapRatioFactor(BaseMacroFactor):
+    """Domestic cyclical equity breadth via Russell 2000 vs. S&P 500 (``IWM / SPY``)."""
+
+    metadata = FactorMetadata(
+        name="small_large_cap_ratio",
+        category="growth",
+        frequency="daily",
+        description="Rolling return of IWM/SPY ratio from Yahoo Finance (small-cap vs. large-cap breadth).",
+        sources=("Yahoo:IWM", "Yahoo:SPY"),
+        release_lag_days=0,
+        warmup_days=140,
+        unit="%",
+    )
+
+    def __init__(
+        self,
+        yahoo: YahooProvider | None = None,
+        *,
+        lookback_days: int = 63,
+        small_ticker: str = "IWM",
+        large_ticker: str = "SPY",
+    ) -> None:
+        self.yahoo = yahoo or YahooProvider()
+        self.lookback_days = lookback_days
+        self.small_ticker = small_ticker
+        self.large_ticker = large_ticker
+
+    def compute(
+        self,
+        start: str | pd.Timestamp,
+        end: str | pd.Timestamp | None = None,
+    ) -> pd.Series:
+        prices = self.yahoo.get_prices(
+            [self.small_ticker, self.large_ticker],
+            start=start,
+            end=end,
+        ).dropna()
+        ratio = prices[self.small_ticker] / prices[self.large_ticker]
+        mom = ratio.pct_change(periods=self.lookback_days) * 100.0
+        mom.name = self.name
+        return mom.dropna()
