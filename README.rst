@@ -3,157 +3,123 @@ factorset
 =========
 
 |pypi|
-|version status|
-|travis status|
-|Docs|
+|pyversions|
+|docs|
+|ci|
 
-Factorset is a financial factors construction factory of Chinese A-share.
-提供中国A股市场因子集合，包含各类常用及特异因子计算方法，持续更新中。 提供轻量级因子计算框架，高可扩展。持续更新中。
+**factorset** is a lightweight, extensible Python framework for building **global and U.S. macroeconomic factors** from **Yahoo Finance**, **Federal Reserve (FRED)**, and **U.S. Bureau of Labor Statistics (BLS)** data—with built-in point-in-time release-lag alignment, rolling standardization, macro pillar scoring, regime classification, and asset macro-beta estimation.
 
-- `Documentation <https://factorset.readthedocs.io>`_
-- Want to Contribute? See our `Contributing Guidelines <https://factorset.readthedocs.io/en/latest/contributing.html>`_
+``factorset`` 是一个轻量、可扩展的宏观因子构建框架。从 ``0.1.0`` 版本开始，项目由作者以个人名义独立持续维护，全面扩展至全球与美国市场，整合 **Yahoo Finance**、**美联储 FRED** 与 **美国劳工统计局 BLS** 数据，提供开箱即用的宏观因子计算、防未来函数（Release Lag）对齐、宏观四象限划分与资产宏观 Beta 分析。
 
-Features
-~~~~~~~~
+- **Repository:** `https://github.com/Code37/factorset <https://github.com/Code37/factorset>`_
+- **Documentation:** `https://factorset.readthedocs.io <https://factorset.readthedocs.io>`_
+- **PyPI:** `https://pypi.org/project/factorset <https://pypi.org/project/factorset>`_
 
-- **Ease of Use:** factorset tries to get out of your way so that you can
-  focus on algorithm development. See below for a code example.
+Highlights
+~~~~~~~~~~
+
+- **Zero API Key Required Out of the Box:** Yahoo Finance (``yfinance``), FRED public CSV endpoint, and BLS Public Data API v1 all work immediately without registration. Optionally set ``FRED_API_KEY`` or ``BLS_API_KEY`` for higher quotas and API v2 access.
+- **Point-in-Time Release Lag Alignment:** Monthly and weekly macro prints (CPI, Nonfarm Payrolls, Unemployment, Fed Balance Sheet) are shifted forward by realistic publication lags before aligning to business days to avoid look-ahead bias.
+- **15 Built-in Macro Factors Across 4 Pillars:**
+
+  - **Growth:** Nonfarm Payrolls Momentum (BLS), Sahm Rule Recession Indicator (BLS), Treasury Yield Curve Slope 10Y-2Y (FRED), Cyclical/Defensive Equity Ratio ``XLY/XLP`` (Yahoo), Copper/Gold Ratio ``HG=F/GC=F`` (Yahoo)
+  - **Inflation:** Headline CPI (BLS), Core CPI (BLS), Wage Inflation / Average Hourly Earnings (BLS), 10Y Breakeven Inflation (FRED)
+  - **Liquidity & Monetary Policy:** Fed Net Liquidity ``WALCL - TGA - ON RRP`` with automatic unit normalization (FRED), 10Y TIPS Real Rate (FRED), High Yield Credit Spread OAS (FRED), US Dollar Index Momentum (Yahoo)
+  - **Risk & Cross-Asset:** VIX Term Structure ``^VIX / ^VIX3M`` (Yahoo), Rolling Stock-Bond Correlation ``SPY`` vs. ``TLT`` (Yahoo)
+
+- **Regime & Macro Beta Analytics:** Aggregate standardized factors into composite ``growth``, ``inflation``, ``liquidity``, and ``risk_appetite`` pillars, classify 4-quadrant regimes (``Goldilocks``, ``Reflation``, ``Stagflation``, ``Deflation``), and compute rolling macro betas for any Yahoo Finance ticker.
 
 Installation
 ~~~~~~~~~~~~
 
-Installing With ``pip``
------------------------
+.. code-block:: bash
 
-Assuming you have all required (see note below) non-Python dependencies, you
-can install factorset with ``pip`` via:
+    pip install factorset
+
+Optional API keys (recommended for heavy usage):
 
 .. code-block:: bash
 
-    $ pip install factorset
-
-**Note:** Installing factorset via ``pip`` is slightly more involved than the
-average Python package.  Simply running ``pip install factorset`` will likely
-fail if you've never installed any scientific Python packages before.
-
-The ``FundCrawler`` class in factorset depends on `proxy_pool <https://github.com/jhao104/proxy_pool/>`_, a powerful proxy crawler.
-
+    export FRED_API_KEY="your_fred_api_key"
+    export BLS_API_KEY="your_bls_v2_api_key"
 
 Quickstart
 ~~~~~~~~~~
 
-The following code generate a ``EP_TTM`` factor class.
+Build a point-in-time macroeconomic factor panel and classify macro regimes:
 
 .. code-block:: python
 
-    import os
-    import pandas as pd
-    import tushare as ts
-    from factorset.factors import BaseFactor
-    from factorset.data.OtherData import code_to_symbol, shift_date, market_value
-    from factorset.data import CSVParser as cp
-    from factorset.Util.finance import ttmContinues
+    from factorset import (
+        MacroFactorEngine,
+        YahooProvider,
+        compute_macro_betas,
+    )
 
-    class EP_TTM(BaseFactor):
-    """
-    :名称: 过去滚动4个季度（12月）市盈率的倒数
-    :计算方法: EP_TTM = 净利润（不含少数股东权益）_TTM /总市值
-    :应用: 市盈率越低，代表投资者能够以相对较低价格购入股票。
+    engine = MacroFactorEngine(cache_dir=".factorset_cache")
 
-    """
+    # 1. Build a standardized, point-in-time daily macro panel
+    panel = engine.build_panel(
+        start="2020-01-01",
+        end="2025-12-31",
+        factors=[
+            "yield_curve_slope",
+            "cyclical_defensive_ratio",
+            "headline_cpi",
+            "core_cpi",
+            "breakeven_inflation",
+            "fed_net_liquidity",
+            "real_rate_10y",
+            "hy_credit_spread",
+            "vix_term_structure",
+        ],
+        standardize=True,
+    )
+    print(panel.tail())
 
-    def __init__(self, factor_name='EP_TTM', tickers='000016.SH', data_source='', factor_parameters={}, save_dir=None):
-        # Initialize super class.
-        super(EP_TTM, self).__init__(factor_name=factor_name, tickers=tickers,
-                                     factor_parameters=factor_parameters,
-                                     data_source=data_source, save_dir=save_dir)
+    # 2. Compute composite pillar scores and 4-quadrant macro regime
+    regimes = engine.build_regime_report(start="2020-01-01", end="2025-12-31")
+    print(regimes[["growth", "inflation", "liquidity", "macro_regime"]].tail())
 
-    def prepare_data(self, begin_date, end_date):
-        """
-        数据预处理
-        """
+    # 3. Estimate rolling macro betas for SPY, QQQ, TLT, GLD
+    yahoo = YahooProvider(cache_dir=".factorset_cache")
+    returns = yahoo.get_returns(["SPY", "QQQ", "TLT", "GLD"], start="2020-01-01", end="2025-12-31")
+    betas = compute_macro_betas(returns, panel[["real_rate_10y", "breakeven_inflation"]], window=63)
+    print(betas.tail())
 
-        shifted_begin_date = shift_date(begin_date, 500) # 向前取500个交易日
+Command-Line Interface
+~~~~~~~~~~~~~~~~~~~~~~
 
-        # 取利润表中“归属于母公司股东的净利润”项目，项目名称及数字详见FundDict
-        inst = cp.concat_fund(self.data_source, self.tickers, 'IS').loc[shifted_begin_date:end_date,['ticker', 40]]
-        inst['motherNetProfit'] = inst[40]
-        inst.drop(40, axis=1, inplace=True)
+.. code-block:: bash
 
-        # ttm算法需要“财报发布日”与“财报报告日”两个日期作为参数
-        inst['release_date'] = inst.index
-        inst['report_date'] = inst.index
+    # List all built-in macro factors
+    factorset list
 
-        # 净利润ttm
-        profitTTM_ls = []
-        for ticker in inst['ticker'].unique():
-            try:  # 财务数据不足4条会有异常
-                reven_df = ttmContinues(inst[inst['ticker'] == ticker], 'motherNetProfit')
-                reven_df['ticker'] = ticker
-            except:
-                continue
-            profitTTM_ls.append(reven_df)
-        self.profitTTM = pd.concat(profitTTM_ls)
+    # Build a factor panel and save to CSV
+    factorset build --start 2022-01-01 --factors yield_curve_slope,fed_net_liquidity,vix_term_structure -o macro.csv
 
-        # 取“OtherData”中总市值数据
-        # Tushare的市值数据只有17年6月->now
-        df = market_value(self.data_source + '\\other\\otherdata.csv', self.tickers)
-        self.mkt_value = df.drop(['price', 'totals'], axis=1)
+    # Compute macro pillar scores and regimes
+    factorset regime --start 2022-01-01
 
-    def generate_factor(self, trading_day):
-        # generate_factor会遍历交易日区间, 即生成每个交易日所有股票的因子值
-        earings_df = self.profitTTM[self.profitTTM['datetime'] <= trading_day]
-        earings_df = earings_df.sort_values(by=['datetime', 'report_date'], ascending=[False, False])
+Legacy Chinese A-Share Release
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-        # 取最近1期ttm数据
-        earings_df = earings_df.groupby('ticker').apply(lambda x: x.head(1))
+The original 2018 Chinese A-share factor library (``0.0.2``) is preserved in the repository under Git tag ``v0.0.2`` and archived under ``factorset/legacy/`` for historical reference.
 
-        # 取当前交易日市值数据
-        today_mkt_value = self.mkt_value.loc[trading_day]
+License
+~~~~~~~
 
-        ret_df = earings_df.merge(today_mkt_value, on='ticker', how='inner')
-        ret_df['EP_TTM'] = ret_df['motherNetProfit_TTM'] / ret_df['mkt_value']
-        return ret_df.set_index('ticker')['EP_TTM']
-
-    if __name__ == '__main__':
-        from_dt = '2017-07-15'
-        to_dt = '2018-04-09'
-
-        # 取沪深300
-        hs300 = ts.get_hs300s()
-        hs300.code = hs300.code.apply(code_to_symbol)
-
-        EP_TTM = EP_TTM(
-            factor_name='EP_TTM',
-            factor_parameters={},
-            tickers=hs300.code.tolist(),
-            save_dir='',
-            data_source=os.path.abspath('.'),
-        )
-
-        EP_TTM.generate_factor_and_store(from_dt, to_dt)
-        print('因子构建完成，并已成功入库!')
-
-You can find other factors in the ``factorset/factors`` directory.
-
-Questions?
-~~~~~~~~~~
-
-If you find a bug, feel free to `open an issue <https://github.com/quantasset/factorset/issues/new>`_ and fill out the issue template.
-
-Contributing
-~~~~~~~~~~~~
-
-All contributions, bug reports, bug fixes, documentation improvements, enhancements, and ideas are welcome.
-
+MIT License. Copyright (c) 2018-2026, Wenchao Zhang.
 
 .. |pypi| image:: https://img.shields.io/pypi/v/factorset.svg
-   :target: https://pypi.python.org/pypi/factorset
-.. |version status| image:: https://img.shields.io/pypi/pyversions/factorset.svg
-   :target: https://pypi.python.org/pypi/factorset
-.. |Docs| image:: https://readthedocs.org/projects/factorset/badge/?version=latest
+   :target: https://pypi.org/project/factorset
+   :alt: PyPI Version
+.. |pyversions| image:: https://img.shields.io/pypi/pyversions/factorset.svg
+   :target: https://pypi.org/project/factorset
+   :alt: Supported Python Versions
+.. |docs| image:: https://readthedocs.org/projects/factorset/badge/?version=latest
    :target: https://factorset.readthedocs.io/en/latest/?badge=latest
    :alt: Documentation Status
-.. |travis status| image:: https://travis-ci.org/quantasset/factorset.png?branch=master
-   :target: https://travis-ci.org/quantasset/factorset
-
+.. |ci| image:: https://github.com/Code37/factorset/actions/workflows/ci.yml/badge.svg
+   :target: https://github.com/Code37/factorset/actions/workflows/ci.yml
+   :alt: CI Status

@@ -1,228 +1,79 @@
-===============
-Factorset Usage
-===============
+=====
+Usage
+=====
 
-Module contents
-~~~~~~~~~~~~~~~
-In all listed functions, the ``self`` argument is implicitly the
-currently-executing :class:`~factorset.factors.BaseFactor` instance.
+Building a Point-in-Time Macro Panel
+------------------------------------
 
-.. autoclass:: factorset.factors.BaseFactor
-    :members:
-    :undoc-members:
-
-Generate Factors
-~~~~~~~~~~~~~~~~
-To use factorset in a project, we need to inherit the :class:`~factorset.factors.BaseFactor` for the New Factor:
+``MacroFactorEngine`` automatically fetches required lookback warmup windows, shifts monthly/weekly economic releases forward by their typical publication lag (``release_lag_days``), aligns mixed frequencies to business days, and optionally applies rolling z-score standardization.
 
 .. code-block:: python
 
-    import os
+    from factorset import MacroFactorEngine, list_factors
+
+    for meta in list_factors():
+        print(f"{meta.name:26s} [{meta.category:9s}] lag={meta.release_lag_days}d -> {meta.sources}")
+
+    engine = MacroFactorEngine(cache_dir=".cache")
+    panel = engine.build_panel(
+        start="2020-01-01",
+        end="2025-12-31",
+        standardize=True,
+        zscore_window=252,
+    )
+
+Macro Pillars & 4-Quadrant Regimes
+----------------------------------
+
+.. code-block:: python
+
+    regimes = engine.build_regime_report(start="2020-01-01", end="2025-12-31")
+    print(regimes[["growth", "inflation", "liquidity", "macro_regime"]].tail(10))
+
+Asset Macro Betas
+-----------------
+
+Estimate rolling sensitivities of any ETF or stock to macroeconomic factor changes:
+
+.. code-block:: python
+
+    from factorset import YahooProvider, compute_macro_betas
+
+    yahoo = YahooProvider(cache_dir=".cache")
+    rets = yahoo.get_returns(["SPY", "TLT", "GLD"], start="2020-01-01", end="2025-12-31")
+    raw_macro = engine.build_panel(
+        start="2020-01-01",
+        end="2025-12-31",
+        factors=["real_rate_10y", "breakeven_inflation", "hy_credit_spread"],
+        standardize=False,
+    )
+    betas = compute_macro_betas(rets, raw_macro, window=63)
+
+Writing a Custom Macro Factor
+-----------------------------
+
+Subclass ``BaseMacroFactor`` and implement ``compute(start, end)``:
+
+.. code-block:: python
+
     import pandas as pd
-    import tushare as ts
-    from factorset.factors import BaseFactor
-    from factorset.data.OtherData import code_to_symbol, shift_date, market_value
-    from factorset.data import CSVParser as cp
-    from factorset.Util.finance import ttmContinues
+    from factorset import BaseMacroFactor, FactorMetadata, FREDProvider
 
-    class NewFactor(BaseFactor):
-    """
-    :Name: NewFactor
-    :Cal_Alg: NewFactor = blablabla
-    :App: NewFactor can never blow up your account!
-
-    """
-
-    def __init__(self, factor_name='NewFactor', tickers='000016.SH', data_source='', factor_parameters={}, save_dir=None):
-        # Initialize super class.
-        super(NewFactor, self).__init__(factor_name=factor_name, tickers=tickers,
-                                     factor_parameters=factor_parameters,
-                                     data_source=data_source, save_dir=save_dir)
-
-    def prepare_data(self, begin_date, end_date):
-
-        self.data = cp.choose_a_dataset()
-
-    def generate_factor(self, trading_day):
-
-        factor_at_trading_day = awesome_func(self.data)
-
-        return factor_at_trading_day
-
-    if __name__ == '__main__':
-        from_dt = '2017-07-15'
-        to_dt = '2018-04-09'
-
-        # 取沪深300
-        hs300 = ts.get_hs300s()
-        hs300.code = hs300.code.apply(code_to_symbol)
-
-        NewFactor = NewFactor(
-            factor_name='NewFactor',
-            factor_parameters={},
-            tickers=hs300.code.tolist(),
-            save_dir='',
-            data_source=os.path.abspath('.'),
+    class FedFundsSpreadFactor(BaseMacroFactor):
+        metadata = FactorMetadata(
+            name="ten_year_minus_fedfunds",
+            category="liquidity",
+            frequency="daily",
+            description="10Y Treasury Yield minus Effective Federal Funds Rate.",
+            sources=("FRED:DGS10", "FRED:EFFR"),
+            release_lag_days=0,
+            warmup_days=30,
+            unit="%",
         )
 
-        NewFactor.generate_factor_and_store(from_dt, to_dt)
-        print('因子构建完成，并已成功入库!')
+        def __init__(self, fred: FREDProvider | None = None):
+            self.fred = fred or FREDProvider()
 
-
-.. note:: The ``data_source`` can be designated when using Arctic or MongoDB.
-
-Factors Set
-~~~~~~~~~~~
-
-Accruals2price
---------------
-
-.. autoclass:: factorset.factors.Accruals2price.Accruals2price
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-AssetTurnover
--------------
-
-.. autoclass:: factorset.factors.AssetTurnover.AssetTurnover
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-Beta
-----
-
-.. autoclass:: factorset.factors.Beta.Beta
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-CATurnover
-----------
-
-.. autoclass:: factorset.factors.CATurnover.CATurnover
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-CurrentRatio
-------------
-
-.. autoclass:: factorset.factors.CurrentRatio.CurrentRatio
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-EP\_LYR
--------
-
-.. autoclass:: factorset.factors.EP_LYR.EP_LYR
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-EP\_TTM
--------
-
-.. autoclass:: factorset.factors.EP_TTM.EP_TTM
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-GPOA
-----
-
-.. autoclass:: factorset.factors.GPOA.GPOA
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-GrossMarginTTM
---------------
-
-.. autoclass:: factorset.factors.GrossMarginTTM.GrossMarginTTM
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-InterestCover
--------------
-
-.. autoclass:: factorset.factors.InterestCover.InterestCover
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-LDebt2TA
---------
-
-.. autoclass:: factorset.factors.LDebt2TA.LDebt2TA
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-Momentum
---------
-
-.. autoclass:: factorset.factors.Momentum.Momentum
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-NATurnover
-----------
-
-.. autoclass:: factorset.factors.NATurnover.NATurnover
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-QuickRatio
-----------
-
-.. autoclass:: factorset.factors.QuickRatio.QuickRatio
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-ROIC
-----
-
-.. autoclass:: factorset.factors.ROIC.ROIC
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-RoeGrowth1
-----------
-
-.. autoclass:: factorset.factors.RoeGrowth1.RoeGrowth1
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-RoeGrowth2
-----------
-
-.. autoclass:: factorset.factors.RoeGrowth2.RoeGrowth2
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-TA2TL
------
-
-.. autoclass:: factorset.factors.TA2TL.TA2TL
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
-UnleverBeta
------------
-
-.. autoclass:: factorset.factors.UnleverBeta.UnleverBeta
-    :members:
-    :undoc-members:
-    :show-inheritance:
-
+        def compute(self, start, end=None) -> pd.Series:
+            df = self.fred.get_many(["DGS10", "EFFR"], start=start, end=end, ffill=True).dropna()
+            return (df["DGS10"] - df["EFFR"]).rename(self.name)

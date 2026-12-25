@@ -1,51 +1,39 @@
-.. highlight:: shell
-
 ============
 Installation
 ============
 
-
-Stable release
---------------
-
-To install factorset, run this command in your terminal:
-
-.. code-block:: console
-
-    $ pip install factorset
-
-This is the preferred method to install factorset, as it will always install the most recent stable release.
-
-If you don't have `pip`_ installed, this `Python installation guide`_ can guide
-you through the process.
-
-.. _pip: https://pip.pypa.io
-.. _Python installation guide: http://docs.python-guide.org/en/latest/starting/installation/
-
-
-From sources
+Requirements
 ------------
 
-The sources for factorset can be downloaded from the `Github repo`_.
+- Python ``3.10`` or newer.
+- Core dependencies (installed automatically): ``pandas``, ``numpy``, ``requests``, ``yfinance``, ``click``.
 
-You can either clone the public repository:
+Install from PyPI
+-----------------
 
-.. code-block:: console
+.. code-block:: bash
 
-    $ git clone git://github.com/quantasset/factorset
+    pip install factorset
 
-Or download the `tarball`_:
+Install from Source
+-------------------
 
-.. code-block:: console
+.. code-block:: bash
 
-    $ curl  -OL https://github.com/quantasset/factorset/tarball/master
+    git clone https://github.com/Code37/factorset.git
+    cd factorset
+    pip install -e ".[dev,docs]"
 
-Once you have a copy of the source, you can install it with:
+Optional API Keys
+-----------------
 
-.. code-block:: console
+``factorset`` works out of the box with **zero API keys**:
 
-    $ python setup.py install
+- **Yahoo Finance** uses ``yfinance`` directly.
+- **FRED (Federal Reserve)** defaults to FRED's public CSV endpoint. Setting ``FRED_API_KEY`` automatically switches to the official FRED JSON API.
+- **BLS (Bureau of Labor Statistics)** defaults to Public Data API v1 (10-year window, 25 requests/day). Setting ``BLS_API_KEY`` automatically upgrades to Public Data API v2 (20-year window, 500 requests/day).
 
+.. code-block:: bash
 
-.. _Github repo: https://github.com/quantasset/factorset
-.. _tarball: https://github.com/quantasset/factorset/tarball/master
+    export FRED_API_KEY="your_fred_key"
+    export BLS_API_KEY="your_bls_key"
