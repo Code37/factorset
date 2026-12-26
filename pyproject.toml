@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "factorset"
-version = "0.2.0"
-description = "A lightweight Python framework for building global & US macroeconomic factors using Yahoo Finance, Federal Reserve (FRED), and BLS data."
-readme = "README.rst"
+version = "0.2.1"
+description = "Macroeconomic factors, U.S. equity style factors, and portfolio analytics built on Yahoo Finance, Federal Reserve (FRED), and BLS data."
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
@@ -21,6 +21,9 @@ keywords = [
     "quant",
     "macro",
     "factors",
+    "portfolio",
+    "attribution",
+    "style-factors",
     "finance",
     "fred",
     "bls",
@@ -58,6 +61,9 @@ dev = [
 docs = [
     "sphinx>=7.0",
     "sphinx-rtd-theme>=2.0",
+]
+figures = [
+    "matplotlib>=3.9",
 ]
 
 [project.scripts]

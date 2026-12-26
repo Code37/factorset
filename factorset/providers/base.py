@@ -31,7 +31,7 @@ class BaseProvider:
         self.session = session or requests.Session()
         self.session.headers.setdefault(
             "User-Agent",
-            "factorset/0.1.0 (+https://github.com/Code37/factorset)",
+            "factorset/0.2.1 (+https://github.com/Code37/factorset)",
         )
 
     def _cache_path(self, namespace: str, key: str) -> Path | None:

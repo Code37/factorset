@@ -2,8 +2,8 @@
 Factor Catalog & API Ref
 ========================
 
-Built-in Macro Factors
-----------------------
+Built-in Macro Factors (25)
+---------------------------
 
 .. list-table::
    :header-rows: 1
@@ -140,6 +140,49 @@ Built-in Macro Factors
      - 0d
      - Yahoo ``HYG / LQD`` 63-day return momentum
 
+Built-in U.S. Equity Style Factors (6)
+--------------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 16 12 10 24 38
+
+   * - Factor Name
+     - Frequency
+     - Lag
+     - Legacy Equivalent
+     - Definition
+   * - ``size``
+     - daily
+     - 60d
+     - ``legacy/data/OtherData.py``
+     - Log point-in-time market capitalization (``log(Close * PIT_Shares)``)
+   * - ``momentum``
+     - daily
+     - 0d
+     - ``legacy/factors/Momentum.py``
+     - Trailing 12-1 month total return (252d skipping most recent 21d)
+   * - ``volatility``
+     - daily
+     - 0d
+     - ``legacy/factors/Beta.py``
+     - Annualized 63-day rolling volatility of daily returns
+   * - ``beta``
+     - daily
+     - 0d
+     - ``legacy/factors/Beta.py``
+     - Vectorized 126-day rolling OLS market beta vs. ``SPY``
+   * - ``value``
+     - daily
+     - 60d
+     - ``legacy/factors/EP_TTM.py``
+     - Cross-sectional z-score composite of point-in-time ``E/P`` and ``B/P``
+   * - ``quality``
+     - daily
+     - 60d
+     - ``legacy/factors/ROIC.py``, ``GrossMarginTTM.py``
+     - Cross-sectional z-score composite of point-in-time ``ROE`` and ``ROA``
+
 API Reference
 -------------
 
@@ -171,4 +214,22 @@ Macro Factors & Analytics
    :members:
 
 .. automodule:: factorset.macro.analytics
+   :members:
+
+Portfolio Analytics & Style Factors
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. automodule:: factorset.portfolio.styles
+   :members:
+
+.. automodule:: factorset.portfolio.exposure
+   :members:
+
+.. automodule:: factorset.portfolio.attribution
+   :members:
+
+.. automodule:: factorset.portfolio.backtest
+   :members:
+
+.. automodule:: factorset.portfolio.diagnostics
    :members:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import time
 from collections.abc import Sequence
 
 import numpy as np
@@ -133,6 +135,121 @@ class YahooProvider(BaseProvider):
         if log:
             return np.log(prices / prices.shift(1)).dropna(how="all")
         return prices.pct_change().dropna(how="all")
+
+    def get_fundamentals(
+        self,
+        tickers: str | Sequence[str],
+    ) -> dict[str, dict]:
+        """Fetch snapshot and annual/quarterly financial statement items from Yahoo Finance.
+
+        Returns a mapping ``{ticker: {"info": {...}, "statements": [...]}}`` where
+        each statement record is stamped with its fiscal ``period_end`` ISO date.
+        """
+        ticker_list = [tickers] if isinstance(tickers, str) else list(tickers)
+        if not ticker_list:
+            raise ValueError("tickers must be a non-empty ticker string or sequence")
+
+        results: dict[str, dict] = {}
+        for ticker in ticker_list:
+            cache_path = self._cache_path("yahoo_fundamentals", ticker)
+            if cache_path is not None:
+                json_path = cache_path.with_suffix(".json")
+                if json_path.exists():
+                    age = time.time() - json_path.stat().st_mtime
+                    if self.cache_ttl_seconds <= 0 or age <= self.cache_ttl_seconds:
+                        try:
+                            results[ticker] = json.loads(json_path.read_text(encoding="utf-8"))
+                            continue
+                        except (OSError, ValueError):
+                            pass
+
+            try:
+                tk = yf.Ticker(ticker)
+                info_raw = tk.info or {}
+                info = {
+                    k: info_raw.get(k)
+                    for k in (
+                        "marketCap",
+                        "sharesOutstanding",
+                        "trailingPE",
+                        "priceToBook",
+                        "returnOnEquity",
+                        "returnOnAssets",
+                        "grossMargins",
+                        "operatingMargins",
+                        "sector",
+                        "industry",
+                    )
+                }
+                statements = self._extract_statement_records(tk)
+            except Exception as exc:
+                raise ProviderError(
+                    f"Yahoo Finance fundamentals fetch failed for {ticker}: {exc}"
+                ) from exc
+
+            record = {"info": info, "statements": statements}
+            results[ticker] = record
+            if cache_path is not None:
+                json_path = cache_path.with_suffix(".json")
+                json_path.parent.mkdir(parents=True, exist_ok=True)
+                json_path.write_text(json.dumps(record, indent=2), encoding="utf-8")
+
+        return results
+
+    @staticmethod
+    def _extract_statement_records(tk: yf.Ticker) -> list[dict]:
+        """Extract normalized annual financial statement records from a yfinance Ticker."""
+        income = tk.income_stmt
+        balance = tk.balance_sheet
+        if income is None or income.empty or balance is None or balance.empty:
+            return []
+
+        def _pick_row(df: pd.DataFrame, candidates: Sequence[str], col) -> float | None:
+            for name in candidates:
+                if name in df.index:
+                    val = df.at[name, col]
+                    if pd.notna(val):
+                        return float(val)
+            return None
+
+        common_dates = sorted(
+            {pd.Timestamp(c) for c in income.columns}.union(
+                {pd.Timestamp(c) for c in balance.columns}
+            )
+        )
+        records: list[dict] = []
+        for dt in common_dates:
+            rec: dict[str, object] = {"period_end": dt.strftime("%Y-%m-%d")}
+            if dt in income.columns:
+                rec["net_income"] = _pick_row(
+                    income,
+                    (
+                        "Net Income Common Stockholders",
+                        "Net Income",
+                        "Net Income Continuous Operations",
+                    ),
+                    dt,
+                )
+                rec["total_revenue"] = _pick_row(income, ("Total Revenue",), dt)
+                rec["gross_profit"] = _pick_row(income, ("Gross Profit",), dt)
+                rec["operating_income"] = _pick_row(
+                    income, ("Operating Income", "EBIT"), dt
+                )
+            if dt in balance.columns:
+                rec["stockholders_equity"] = _pick_row(
+                    balance,
+                    ("Common Stock Equity", "Stockholders Equity"),
+                    dt,
+                )
+                rec["total_assets"] = _pick_row(balance, ("Total Assets",), dt)
+                rec["shares"] = _pick_row(
+                    balance,
+                    ("Ordinary Shares Number", "Share Issued"),
+                    dt,
+                )
+                rec["total_debt"] = _pick_row(balance, ("Total Debt",), dt)
+            records.append(rec)
+        return records
 
     @staticmethod
     def _extract_field(

@@ -32,9 +32,9 @@ Local Development Setup
 Releasing to PyPI
 -----------------
 
-Update the version in ``pyproject.toml``, ``factorset/__init__.py``, and ``HISTORY.rst``, then push a version tag::
+Update the version in ``pyproject.toml``, ``factorset/__init__.py``, ``factorset/providers/base.py``, and ``HISTORY.rst``, then push a version tag::
 
-    git tag -a v0.1.0 -m "Release v0.1.0"
+    git tag -a v0.2.1 -m "Release v0.2.1"
     git push origin master --tags
 
 GitHub Actions (``.github/workflows/publish.yml``) will automatically build and publish to PyPI via Trusted Publishing.

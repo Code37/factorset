@@ -1,0 +1,1103 @@
+{
+  "AAPL": {
+    "info": {
+      "marketCap": 5023339642880,
+      "sharesOutstanding": 14532182000,
+      "trailingPE": 38.49332,
+      "priceToBook": 44.816547,
+      "returnOnEquity": 1.42257,
+      "returnOnAssets": 0.25868,
+      "grossMargins": 0.48786,
+      "operatingMargins": 0.33009997,
+      "sector": "Technology",
+      "industry": "Consumer Electronics"
+    },
+    "statements": [
+      {
+        "period_end": "2022-09-30",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2023-09-30",
+        "net_income": 96995000000.0,
+        "total_revenue": 383285000000.0,
+        "gross_profit": 169148000000.0,
+        "operating_income": 114301000000.0,
+        "stockholders_equity": 62146000000.0,
+        "total_assets": 352583000000.0,
+        "shares": 15550061000.0,
+        "total_debt": 111088000000.0
+      },
+      {
+        "period_end": "2024-09-30",
+        "net_income": 93736000000.0,
+        "total_revenue": 391035000000.0,
+        "gross_profit": 180683000000.0,
+        "operating_income": 123216000000.0,
+        "stockholders_equity": 56950000000.0,
+        "total_assets": 364980000000.0,
+        "shares": 15116786000.0,
+        "total_debt": 106629000000.0
+      },
+      {
+        "period_end": "2025-09-30",
+        "net_income": 112010000000.0,
+        "total_revenue": 416161000000.0,
+        "gross_profit": 195201000000.0,
+        "operating_income": 133050000000.0,
+        "stockholders_equity": 73733000000.0,
+        "total_assets": 359241000000.0,
+        "shares": 14773260000.0,
+        "total_debt": 98657000000.0
+      },
+      {
+        "period_end": "2026-09-30",
+        "net_income": 132175000000.0,
+        "total_revenue": 478834000000.0,
+        "gross_profit": 233602000000.0,
+        "operating_income": 158063000000.0,
+        "stockholders_equity": 112093000000.0,
+        "total_assets": 404548000000.0,
+        "shares": 14532259000.0,
+        "total_debt": 80111000000.0
+      }
+    ]
+  },
+  "MSFT": {
+    "info": {
+      "marketCap": 3465285206016,
+      "sharesOutstanding": 7426194552,
+      "trailingPE": 24.354385,
+      "priceToBook": 7.3657875,
+      "returnOnEquity": 0.34221,
+      "returnOnAssets": 0.14408,
+      "grossMargins": 0.67657,
+      "operatingMargins": 0.47104,
+      "sector": "Technology",
+      "industry": "Software - Infrastructure"
+    },
+    "statements": [
+      {
+        "period_end": "2022-06-30",
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2023-06-30",
+        "net_income": 72361000000.0,
+        "total_revenue": 211915000000.0,
+        "gross_profit": 146052000000.0,
+        "operating_income": 88523000000.0,
+        "stockholders_equity": 206223000000.0,
+        "total_assets": 411976000000.0,
+        "shares": 7432000000.0,
+        "total_debt": 59965000000.0
+      },
+      {
+        "period_end": "2024-06-30",
+        "net_income": 88136000000.0,
+        "total_revenue": 245122000000.0,
+        "gross_profit": 171008000000.0,
+        "operating_income": 109433000000.0,
+        "stockholders_equity": 268477000000.0,
+        "total_assets": 512163000000.0,
+        "shares": 7434138859.0,
+        "total_debt": 67127000000.0
+      },
+      {
+        "period_end": "2025-06-30",
+        "net_income": 101832000000.0,
+        "total_revenue": 281724000000.0,
+        "gross_profit": 193893000000.0,
+        "operating_income": 128528000000.0,
+        "stockholders_equity": 343479000000.0,
+        "total_assets": 619003000000.0,
+        "shares": 7434158655.0,
+        "total_debt": 60588000000.0
+      },
+      {
+        "period_end": "2026-06-30",
+        "net_income": 133749000000.0,
+        "total_revenue": 331839000000.0,
+        "gross_profit": 225465000000.0,
+        "operating_income": 155237000000.0,
+        "stockholders_equity": 442387000000.0,
+        "total_assets": 758376000000.0,
+        "shares": 7427000000.0,
+        "total_debt": 56826000000.0
+      }
+    ]
+  },
+  "NVDA": {
+    "info": {
+      "marketCap": 3403919917056,
+      "sharesOutstanding": 24000000000,
+      "trailingPE": 15.234157,
+      "priceToBook": 12.798232,
+      "returnOnEquity": 1.17364,
+      "returnOnAssets": 0.56036,
+      "grossMargins": 0.74921,
+      "operatingMargins": 0.66082,
+      "sector": "Technology",
+      "industry": "Semiconductors"
+    },
+    "statements": [
+      {
+        "period_end": "2022-01-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2023-01-31",
+        "net_income": 4368000000.0,
+        "total_revenue": 26974000000.0,
+        "gross_profit": 15356000000.0,
+        "operating_income": 5577000000.0,
+        "stockholders_equity": 22101000000.0,
+        "total_assets": 41182000000.0,
+        "shares": 24661365720.0,
+        "total_debt": 12031000000.0
+      },
+      {
+        "period_end": "2024-01-31",
+        "net_income": 29760000000.0,
+        "total_revenue": 60922000000.0,
+        "gross_profit": 44301000000.0,
+        "operating_income": 32972000000.0,
+        "stockholders_equity": 42978000000.0,
+        "total_assets": 65728000000.0,
+        "shares": 24640000000.0,
+        "total_debt": 11056000000.0
+      },
+      {
+        "period_end": "2025-01-31",
+        "net_income": 72880000000.0,
+        "total_revenue": 130497000000.0,
+        "gross_profit": 97858000000.0,
+        "operating_income": 81453000000.0,
+        "stockholders_equity": 79327000000.0,
+        "total_assets": 111601000000.0,
+        "shares": 24477000000.0,
+        "total_debt": 9982000000.0
+      },
+      {
+        "period_end": "2026-01-31",
+        "net_income": 120067000000.0,
+        "total_revenue": 215938000000.0,
+        "gross_profit": 153463000000.0,
+        "operating_income": 130387000000.0,
+        "stockholders_equity": 157293000000.0,
+        "total_assets": 206803000000.0,
+        "shares": 24304000000.0,
+        "total_debt": 11040000000.0
+      }
+    ]
+  },
+  "AMZN": {
+    "info": {
+      "marketCap": 2965070413824,
+      "sharesOutstanding": 10813138306,
+      "trailingPE": 22.16734,
+      "priceToBook": 4.8312984,
+      "returnOnEquity": 0.27416,
+      "returnOnAssets": 0.06618,
+      "grossMargins": 0.51374,
+      "operatingMargins": 0.13087,
+      "sector": "Consumer Cyclical",
+      "industry": "Internet Retail"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": -2722000000.0,
+        "total_revenue": 513983000000.0,
+        "gross_profit": 225152000000.0,
+        "operating_income": 12248000000.0,
+        "stockholders_equity": 146043000000.0,
+        "total_assets": 462675000000.0,
+        "shares": 10242000000.0,
+        "total_debt": 140118000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 30425000000.0,
+        "total_revenue": 574785000000.0,
+        "gross_profit": 270046000000.0,
+        "operating_income": 36852000000.0,
+        "stockholders_equity": 201875000000.0,
+        "total_assets": 527854000000.0,
+        "shares": 10383000000.0,
+        "total_debt": 135611000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 59248000000.0,
+        "total_revenue": 637959000000.0,
+        "gross_profit": 311671000000.0,
+        "operating_income": 68593000000.0,
+        "stockholders_equity": 285970000000.0,
+        "total_assets": 624894000000.0,
+        "shares": 10593000000.0,
+        "total_debt": 130900000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 77670000000.0,
+        "total_revenue": 716924000000.0,
+        "gross_profit": 360510000000.0,
+        "operating_income": 79975000000.0,
+        "stockholders_equity": 411065000000.0,
+        "total_assets": 818042000000.0,
+        "shares": 10731000000.0,
+        "total_debt": 152987000000.0
+      }
+    ]
+  },
+  "META": {
+    "info": {
+      "marketCap": 1883668611072,
+      "sharesOutstanding": 2214472367,
+      "trailingPE": 25.14125,
+      "priceToBook": 6.914805,
+      "returnOnEquity": 0.32264,
+      "returnOnAssets": 0.14577,
+      "grossMargins": 0.81034,
+      "operatingMargins": 0.37777,
+      "sector": "Communication Services",
+      "industry": "Internet Content & Information"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 23200000000.0,
+        "total_revenue": 116609000000.0,
+        "gross_profit": 91360000000.0,
+        "operating_income": 28944000000.0,
+        "stockholders_equity": 125713000000.0,
+        "total_assets": 185727000000.0,
+        "shares": 2614000000.0,
+        "total_debt": 26591000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 39098000000.0,
+        "total_revenue": 134902000000.0,
+        "gross_profit": 108943000000.0,
+        "operating_income": 46751000000.0,
+        "stockholders_equity": 153168000000.0,
+        "total_assets": 229623000000.0,
+        "shares": 2561000000.0,
+        "total_debt": 37234000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 62360000000.0,
+        "total_revenue": 164501000000.0,
+        "gross_profit": 134340000000.0,
+        "operating_income": 69380000000.0,
+        "stockholders_equity": 182637000000.0,
+        "total_assets": 276054000000.0,
+        "shares": 2534487662.0,
+        "total_debt": 49060000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 60458000000.0,
+        "total_revenue": 200966000000.0,
+        "gross_profit": 164791000000.0,
+        "operating_income": 83276000000.0,
+        "stockholders_equity": 217243000000.0,
+        "total_assets": 366021000000.0,
+        "shares": 2529638328.0,
+        "total_debt": 83897000000.0
+      }
+    ]
+  },
+  "GOOGL": {
+    "info": {
+      "marketCap": 3601035427840,
+      "sharesOutstanding": 5888000000,
+      "trailingPE": 15.295562,
+      "priceToBook": 5.460053,
+      "returnOnEquity": 0.44286,
+      "returnOnAssets": 0.12743,
+      "grossMargins": 0.60857,
+      "operatingMargins": 0.33321,
+      "sector": "Communication Services",
+      "industry": "Internet Content & Information"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 59972000000.0,
+        "total_revenue": 282836000000.0,
+        "gross_profit": 156633000000.0,
+        "operating_income": 74842000000.0,
+        "stockholders_equity": 256144000000.0,
+        "total_assets": 365264000000.0,
+        "shares": 12849000000.0,
+        "total_debt": 29679000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 73795000000.0,
+        "total_revenue": 307394000000.0,
+        "gross_profit": 174062000000.0,
+        "operating_income": 84293000000.0,
+        "stockholders_equity": 283379000000.0,
+        "total_assets": 402392000000.0,
+        "shares": 12460000000.0,
+        "total_debt": 27121000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 100118000000.0,
+        "total_revenue": 350018000000.0,
+        "gross_profit": 203712000000.0,
+        "operating_income": 112390000000.0,
+        "stockholders_equity": 325084000000.0,
+        "total_assets": 450256000000.0,
+        "shares": 12211000000.0,
+        "total_debt": 22574000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 132170000000.0,
+        "total_revenue": 402836000000.0,
+        "gross_profit": 240301000000.0,
+        "operating_income": 129039000000.0,
+        "stockholders_equity": 415265000000.0,
+        "total_assets": 595281000000.0,
+        "shares": 12088000000.0,
+        "total_debt": 59291000000.0
+      }
+    ]
+  },
+  "JPM": {
+    "info": {
+      "marketCap": 827222392832,
+      "sharesOutstanding": 2655609509,
+      "trailingPE": 13.066275,
+      "priceToBook": 2.3545508,
+      "returnOnEquity": 0.18013,
+      "returnOnAssets": 0.01367,
+      "grossMargins": 0.0,
+      "operatingMargins": 0.44787997,
+      "sector": "Financial Services",
+      "industry": "Banks - Diversified"
+    },
+    "statements": [
+      {
+        "period_end": "2022-12-31",
+        "net_income": 35892000000.0,
+        "total_revenue": 128695000000.0,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": 264928000000.0,
+        "total_assets": 3665743000000.0,
+        "shares": 2934257801.0,
+        "total_debt": 339892000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 47760000000.0,
+        "total_revenue": 158104000000.0,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": 300474000000.0,
+        "total_assets": 3875393000000.0,
+        "shares": 2876658594.0,
+        "total_debt": 436537000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 56868000000.0,
+        "total_revenue": 177556000000.0,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": 324708000000.0,
+        "total_assets": 4002814000000.0,
+        "shares": 2797620401.0,
+        "total_debt": 454311000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 55681000000.0,
+        "total_revenue": 182447000000.0,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": 342393000000.0,
+        "total_assets": 4424900000000.0,
+        "shares": 2696272576.0,
+        "total_debt": 499982000000.0
+      }
+    ]
+  },
+  "BAC": {
+    "info": {
+      "marketCap": 327414939648,
+      "sharesOutstanding": 6900209006,
+      "trailingPE": 11.406251,
+      "priceToBook": 1.2087632,
+      "returnOnEquity": 0.1073,
+      "returnOnAssets": 0.00944,
+      "grossMargins": 0.0,
+      "operatingMargins": 0.35306,
+      "sector": "Financial Services",
+      "industry": "Banks - Diversified"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 26015000000.0,
+        "total_revenue": 94950000000.0,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": 244800000000.0,
+        "total_assets": 3051375000000.0,
+        "shares": 7996777943.0,
+        "total_debt": 302914000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 24656000000.0,
+        "total_revenue": 102769000000.0,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": 263249000000.0,
+        "total_assets": 3180151000000.0,
+        "shares": 7895457665.0,
+        "total_debt": 334302000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 25344000000.0,
+        "total_revenue": 105856000000.0,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": 270804000000.0,
+        "total_assets": 3261299000000.0,
+        "shares": 7610862311.0,
+        "total_debt": 326670000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 29055000000.0,
+        "total_revenue": 113097000000.0,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": 277251000000.0,
+        "total_assets": 3411738000000.0,
+        "shares": 7212464345.0,
+        "total_debt": 365904000000.0
+      }
+    ]
+  },
+  "XOM": {
+    "info": {
+      "marketCap": 653328318464,
+      "sharesOutstanding": 4079222444,
+      "trailingPE": 16.194136,
+      "priceToBook": 2.458063,
+      "returnOnEquity": 0.15528,
+      "returnOnAssets": 0.06753,
+      "grossMargins": 0.29808,
+      "operatingMargins": 0.12875,
+      "sector": "Energy",
+      "industry": "Oil & Gas Integrated"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 55740000000.0,
+        "total_revenue": 398675000000.0,
+        "gross_profit": 103067000000.0,
+        "operating_income": 64028000000.0,
+        "stockholders_equity": 195049000000.0,
+        "total_assets": 369067000000.0,
+        "shares": 4082000000.0,
+        "total_debt": 41193000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 36010000000.0,
+        "total_revenue": 334697000000.0,
+        "gross_profit": 84142000000.0,
+        "operating_income": 44461000000.0,
+        "stockholders_equity": 204802000000.0,
+        "total_assets": 376317000000.0,
+        "shares": 3971000000.0,
+        "total_debt": 41573000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 33680000000.0,
+        "total_revenue": 339247000000.0,
+        "gross_profit": 76742000000.0,
+        "operating_income": 39652000000.0,
+        "stockholders_equity": 263705000000.0,
+        "total_assets": 453475000000.0,
+        "shares": 4353094536.0,
+        "total_debt": 41710000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 28844000000.0,
+        "total_revenue": 323905000000.0,
+        "gross_profit": 71240000000.0,
+        "operating_income": 33938000000.0,
+        "stockholders_equity": 259386000000.0,
+        "total_assets": 448980000000.0,
+        "shares": 4179000000.0,
+        "total_debt": 43537000000.0
+      }
+    ]
+  },
+  "CVX": {
+    "info": {
+      "marketCap": 409236406272,
+      "sharesOutstanding": 1951253686,
+      "trailingPE": 15.099351,
+      "priceToBook": 2.1059132,
+      "returnOnEquity": 0.13853,
+      "returnOnAssets": 0.0647,
+      "grossMargins": 0.44205,
+      "operatingMargins": 0.15043999,
+      "sector": "Energy",
+      "industry": "Oil & Gas Integrated"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 35465000000.0,
+        "total_revenue": 235717000000.0,
+        "gross_profit": 73982000000.0,
+        "operating_income": 39950000000.0,
+        "stockholders_equity": 159282000000.0,
+        "total_assets": 257709000000.0,
+        "shares": 1901048343.0,
+        "total_debt": 23339000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 21369000000.0,
+        "total_revenue": 196913000000.0,
+        "gross_profit": 60391000000.0,
+        "operating_income": 26229000000.0,
+        "stockholders_equity": 160957000000.0,
+        "total_assets": 261632000000.0,
+        "shares": 1851479804.0,
+        "total_debt": 20836000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 17661000000.0,
+        "total_revenue": 193414000000.0,
+        "gross_profit": 56926000000.0,
+        "operating_income": 18917000000.0,
+        "stockholders_equity": 152318000000.0,
+        "total_assets": 256938000000.0,
+        "shares": 1769012274.0,
+        "total_debt": 24541000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 12299000000.0,
+        "total_revenue": 184432000000.0,
+        "gross_profit": 56086000000.0,
+        "operating_income": 16674000000.0,
+        "stockholders_equity": 186450000000.0,
+        "total_assets": 324012000000.0,
+        "shares": 1980248122.0,
+        "total_debt": 40758000000.0
+      }
+    ]
+  },
+  "JNJ": {
+    "info": {
+      "marketCap": 620508348416,
+      "sharesOutstanding": 2407310266,
+      "trailingPE": 39.113808,
+      "priceToBook": 7.6102753,
+      "returnOnEquity": 0.20018,
+      "returnOnAssets": 0.0846,
+      "grossMargins": 0.67775,
+      "operatingMargins": 0.26588,
+      "sector": "Healthcare",
+      "industry": "Drug Manufacturers - General"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 17941000000.0,
+        "total_revenue": 79990000000.0,
+        "gross_profit": 55394000000.0,
+        "operating_income": 21013000000.0,
+        "stockholders_equity": 76804000000.0,
+        "total_assets": 187378000000.0,
+        "shares": 2613597000.0,
+        "total_debt": 39642000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 35153000000.0,
+        "total_revenue": 85159000000.0,
+        "gross_profit": 58606000000.0,
+        "operating_income": 22009000000.0,
+        "stockholders_equity": 68774000000.0,
+        "total_assets": 167558000000.0,
+        "shares": 2407078000.0,
+        "total_debt": 29332000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 14066000000.0,
+        "total_revenue": 88821000000.0,
+        "gross_profit": 61350000000.0,
+        "operating_income": 21249000000.0,
+        "stockholders_equity": 71490000000.0,
+        "total_assets": 180104000000.0,
+        "shares": 2406922000.0,
+        "total_debt": 36634000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 26804000000.0,
+        "total_revenue": 94193000000.0,
+        "gross_profit": 63937000000.0,
+        "operating_income": 25596000000.0,
+        "stockholders_equity": 81544000000.0,
+        "total_assets": 199210000000.0,
+        "shares": 2407939000.0,
+        "total_debt": 47933000000.0
+      }
+    ]
+  },
+  "UNH": {
+    "info": {
+      "marketCap": 313921536000,
+      "sharesOutstanding": 896022611,
+      "trailingPE": 19.997147,
+      "priceToBook": 3.2000694,
+      "returnOnEquity": 0.15773,
+      "returnOnAssets": 0.05243,
+      "grossMargins": 0.20048,
+      "operatingMargins": 0.058530003,
+      "sector": "Healthcare",
+      "industry": "Healthcare Plans"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 20120000000.0,
+        "total_revenue": 324162000000.0,
+        "gross_profit": 79617000000.0,
+        "operating_income": 28435000000.0,
+        "stockholders_equity": 77772000000.0,
+        "total_assets": 245705000000.0,
+        "shares": 934000000.0,
+        "total_debt": 57623000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 22381000000.0,
+        "total_revenue": 371622000000.0,
+        "gross_profit": 90958000000.0,
+        "operating_income": 32358000000.0,
+        "stockholders_equity": 88756000000.0,
+        "total_assets": 273720000000.0,
+        "shares": 924000000.0,
+        "total_debt": 62537000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 14405000000.0,
+        "total_revenue": 400278000000.0,
+        "gross_profit": 89399000000.0,
+        "operating_income": 32287000000.0,
+        "stockholders_equity": 92658000000.0,
+        "total_assets": 298278000000.0,
+        "shares": 915000000.0,
+        "total_debt": 76904000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 12056000000.0,
+        "total_revenue": 447567000000.0,
+        "gross_profit": 82917000000.0,
+        "operating_income": 18964000000.0,
+        "stockholders_equity": 94110000000.0,
+        "total_assets": 309581000000.0,
+        "shares": 905838620.0,
+        "total_debt": 78389000000.0
+      }
+    ]
+  },
+  "PG": {
+    "info": {
+      "marketCap": 409065553920,
+      "sharesOutstanding": 2317783143,
+      "trailingPE": 26.57982,
+      "priceToBook": 7.5265474,
+      "returnOnEquity": 0.29609,
+      "returnOnAssets": 0.104890004,
+      "grossMargins": 0.50591,
+      "operatingMargins": 0.24885,
+      "sector": "Consumer Defensive",
+      "industry": "Household & Personal Products"
+    },
+    "statements": [
+      {
+        "period_end": "2022-06-30",
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2023-06-30",
+        "net_income": 14371000000.0,
+        "total_revenue": 82006000000.0,
+        "gross_profit": 39246000000.0,
+        "operating_income": 18134000000.0,
+        "stockholders_equity": 45958000000.0,
+        "total_assets": 120829000000.0,
+        "shares": 2362100000.0,
+        "total_debt": 35424000000.0
+      },
+      {
+        "period_end": "2024-06-30",
+        "net_income": 14595000000.0,
+        "total_revenue": 84039000000.0,
+        "gross_profit": 43191000000.0,
+        "operating_income": 19886000000.0,
+        "stockholders_equity": 49488000000.0,
+        "total_assets": 122370000000.0,
+        "shares": 2357050915.0,
+        "total_debt": 33369000000.0
+      },
+      {
+        "period_end": "2025-06-30",
+        "net_income": 15682000000.0,
+        "total_revenue": 84284000000.0,
+        "gross_profit": 43120000000.0,
+        "operating_income": 20451000000.0,
+        "stockholders_equity": 51235000000.0,
+        "total_assets": 125231000000.0,
+        "shares": 2341944000.0,
+        "total_debt": 35463000000.0
+      },
+      {
+        "period_end": "2026-06-30",
+        "net_income": 15754000000.0,
+        "total_revenue": 87032000000.0,
+        "gross_profit": 43670000000.0,
+        "operating_income": 19748000000.0,
+        "stockholders_equity": 53325000000.0,
+        "total_assets": 126521000000.0,
+        "shares": 2323858841.0,
+        "total_debt": 35026000000.0
+      }
+    ]
+  },
+  "KO": {
+    "info": {
+      "marketCap": 404679950336,
+      "sharesOutstanding": 4301902335,
+      "trailingPE": 27.58651,
+      "priceToBook": 10.828824,
+      "returnOnEquity": 0.40592998,
+      "returnOnAssets": 0.09594,
+      "grossMargins": 0.62318003,
+      "operatingMargins": 0.32172,
+      "sector": "Consumer Defensive",
+      "industry": "Beverages - Non-Alcoholic"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 9542000000.0,
+        "total_revenue": 43004000000.0,
+        "gross_profit": 25004000000.0,
+        "operating_income": 12042000000.0,
+        "stockholders_equity": 24105000000.0,
+        "total_assets": 92763000000.0,
+        "shares": 4328000000.0,
+        "total_debt": 39149000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 10714000000.0,
+        "total_revenue": 45754000000.0,
+        "gross_profit": 27234000000.0,
+        "operating_income": 13098000000.0,
+        "stockholders_equity": 25941000000.0,
+        "total_assets": 97703000000.0,
+        "shares": 4308000000.0,
+        "total_debt": 42064000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 10631000000.0,
+        "total_revenue": 47061000000.0,
+        "gross_profit": 28737000000.0,
+        "operating_income": 14022000000.0,
+        "stockholders_equity": 24856000000.0,
+        "total_assets": 100549000000.0,
+        "shares": 4302000000.0,
+        "total_debt": 44522000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 13107000000.0,
+        "total_revenue": 47941000000.0,
+        "gross_profit": 29544000000.0,
+        "operating_income": 14911000000.0,
+        "stockholders_equity": 32169000000.0,
+        "total_assets": 104816000000.0,
+        "shares": 4301608845.0,
+        "total_debt": 45492000000.0
+      }
+    ]
+  },
+  "CAT": {
+    "info": {
+      "marketCap": 269422313472,
+      "sharesOutstanding": 457594174,
+      "trailingPE": 23.107536,
+      "priceToBook": 12.541109,
+      "returnOnEquity": 0.56135,
+      "returnOnAssets": 0.09094,
+      "grossMargins": 0.29542,
+      "operatingMargins": 0.18761,
+      "sector": "Industrials",
+      "industry": "Farm & Heavy Construction Machinery"
+    },
+    "statements": [
+      {
+        "period_end": "2021-12-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2022-12-31",
+        "net_income": 6705000000.0,
+        "total_revenue": 59427000000.0,
+        "gross_profit": 17512000000.0,
+        "operating_income": 8829000000.0,
+        "stockholders_equity": 15869000000.0,
+        "total_assets": 81943000000.0,
+        "shares": 516345490.0,
+        "total_debt": 36993000000.0
+      },
+      {
+        "period_end": "2023-12-31",
+        "net_income": 10335000000.0,
+        "total_revenue": 67060000000.0,
+        "gross_profit": 23263000000.0,
+        "operating_income": 12966000000.0,
+        "stockholders_equity": 19494000000.0,
+        "total_assets": 87476000000.0,
+        "shares": 499377269.0,
+        "total_debt": 37878000000.0
+      },
+      {
+        "period_end": "2024-12-31",
+        "net_income": 10792000000.0,
+        "total_revenue": 64809000000.0,
+        "gross_profit": 23324000000.0,
+        "operating_income": 13072000000.0,
+        "stockholders_equity": 19491000000.0,
+        "total_assets": 87764000000.0,
+        "shares": 477932024.0,
+        "total_debt": 38409000000.0
+      },
+      {
+        "period_end": "2025-12-31",
+        "net_income": 8884000000.0,
+        "total_revenue": 67589000000.0,
+        "gross_profit": 21478000000.0,
+        "operating_income": 11151000000.0,
+        "stockholders_equity": 21318000000.0,
+        "total_assets": 98585000000.0,
+        "shares": 465287332.0,
+        "total_debt": 43330000000.0
+      }
+    ]
+  },
+  "HD": {
+    "info": {
+      "marketCap": 331686084608,
+      "sharesOutstanding": 997852247,
+      "trailingPE": 23.326315,
+      "priceToBook": 18.29389,
+      "returnOnEquity": 0.94803,
+      "returnOnAssets": 0.1179,
+      "grossMargins": 0.32614,
+      "operatingMargins": 0.11919,
+      "sector": "Consumer Cyclical",
+      "industry": "Home Improvement Retail"
+    },
+    "statements": [
+      {
+        "period_end": "2022-01-31",
+        "net_income": null,
+        "total_revenue": null,
+        "gross_profit": null,
+        "operating_income": null,
+        "stockholders_equity": null,
+        "total_assets": null,
+        "shares": null,
+        "total_debt": null
+      },
+      {
+        "period_end": "2023-01-31",
+        "net_income": 17105000000.0,
+        "total_revenue": 157403000000.0,
+        "gross_profit": 52778000000.0,
+        "operating_income": 24039000000.0,
+        "stockholders_equity": 1562000000.0,
+        "total_assets": 76445000000.0,
+        "shares": 1016000000.0,
+        "total_debt": 50364000000.0
+      },
+      {
+        "period_end": "2024-01-31",
+        "net_income": 15143000000.0,
+        "total_revenue": 152669000000.0,
+        "gross_profit": 50960000000.0,
+        "operating_income": 21689000000.0,
+        "stockholders_equity": 1044000000.0,
+        "total_assets": 76530000000.0,
+        "shares": 992000000.0,
+        "total_debt": 52243000000.0
+      },
+      {
+        "period_end": "2025-01-31",
+        "net_income": 14806000000.0,
+        "total_revenue": 159514000000.0,
+        "gross_profit": 53308000000.0,
+        "operating_income": 21526000000.0,
+        "stockholders_equity": 6640000000.0,
+        "total_assets": 96119000000.0,
+        "shares": 994000000.0,
+        "total_debt": 62290000000.0
+      },
+      {
+        "period_end": "2026-01-31",
+        "net_income": 14156000000.0,
+        "total_revenue": 164683000000.0,
+        "gross_profit": 54865000000.0,
+        "operating_income": 20890000000.0,
+        "stockholders_equity": 12813000000.0,
+        "total_assets": 105095000000.0,
+        "shares": 995511485.0,
+        "total_debt": 65350000000.0
+      }
+    ]
+  }
+}
