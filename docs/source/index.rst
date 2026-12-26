@@ -2,7 +2,9 @@
 factorset
 =========
 
-|pypi| |pyversions| |docs| |ci|
+.. only:: html
+
+   |pypi| |pyversions| |docs| |ci|
 
 **factorset** is a lightweight, extensible Python framework for **macroeconomic factors**, **U.S. equity style factors**, and **portfolio analytics** built on **Yahoo Finance**, **Federal Reserve (FRED)**, and **U.S. Bureau of Labor Statistics (BLS)** data—with zero API keys required out of the box and strict point-in-time alignment.
 
